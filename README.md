@@ -11,3 +11,4 @@ Chạy thử trên máy: mở terminal trong thư mục này, chạy `python -m 
 - `data/quy-che.json`: số câu, thời gian, điểm đạt, tỷ lệ chủ đề, số câu điểm liệt mỗi đề (`liet`). Khi quy định đổi, chỉ sửa file này.
 - `images/500/`: hình của các câu.
 - `index.html`, `style.css`, `app.js`: giao diện và chấm điểm.
+- `images/thumbnail.png`: ảnh hiện khi chia sẻ link. Đổi tên miền thì sửa các địa chỉ `og:` trong `index.html`.
