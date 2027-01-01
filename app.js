@@ -5,13 +5,18 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const SRC = window.PACK ? 'data-img' : 'src';   // bản đăng thử gói hình vào JSON, xem goi-hinh.js
 const TOPICS = {quytac: 'Quy tắc giao thông', vanhoa: 'Văn hóa, đạo đức, PCCC và cứu hộ', kythuat: 'Kỹ thuật lái xe', cautao: 'Cấu tạo và sửa chữa', bienbao: 'Báo hiệu đường bộ', sahinh: 'Sa hình và xử lý tình huống'};
 const KEY = 'thithu-b-v1';
-const DB = Object.assign({seen: {}, saved: [], hist: [], cur: null, mode: null, note: null}, load());
+const DB = Object.assign({seen: {}, saved: [], hist: [], cur: null, mode: null, note: null, p: null, g: {}, v: null}, load());   // p: phần ôn đang mở, g: câu trả lời theo nhóm, v: bài đang xem lại
 const LOAI = {sai: ['Đáp án có vẻ sai', 'Trang vẫn chấm theo file, nhưng đáp án này có vẻ không đúng.'], luat: ['Luật đã đổi', 'Đáp án trong file không còn khớp với quy định hiện hành.'], xem: ['Cần xem lại', 'Câu chữ, hình hoặc mũi tên trong file chưa rõ.'], doi: ['Chi tiết đã đổi', 'Vẫn chọn đáp án này, nhưng quy định hiện hành khác ở một số chi tiết.'], ten: ['Tên luật cũ', 'Trang không thấy đáp án phải đổi, chỉ có tên luật đã cũ.']};
 let Q = [], byId = new Map(), R = null, N = null, L = null, paper = 0, notes = 'chinh';
 let P = {filter: 'quytac', text: '', i: 0, pick: {}};   // ôn tập
 let V = null;                                            // {rec, i, wrong}: xem lại bài
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
+function keep() {   // ghi lại phần ôn tập và bài đang xem để tải lại trang không mất
+  DB.p = P; DB.v = V && {at: V.rec.at, i: V.i, wrong: V.wrong};
+  if (!P.text.trim() && P.list && !/^(wrong|new)$/.test(P.filter)) DB.g[P.filter] = {id: P.list[P.i], pick: P.pick};
+  save();
+}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch { /* trình duyệt chặn lưu trữ */ } }
 const mode = id => R.modes.find(m => m.id === id) || R.modes[0];
 const num = q => `câu ${q.id - 1000} trong file`;   // id = 1000 + số câu trong file
@@ -109,6 +114,7 @@ const views = {
   },
   'ket-qua'() {
     if (!V) return go('lich-su');
+    DB.v = {at: V.rec.at, i: V.i, wrong: V.wrong}; save();
     const r = V.rec, m = mode(r.mode), ok = id => r.ans[id] === byId.get(id).answer;
     const list = V.wrong ? r.ids.filter(id => !ok(id)) : r.ids; V.i = Math.max(0, Math.min(V.i, list.length - 1));
     const q = byId.get(list[V.i]);
@@ -152,13 +158,14 @@ const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '
 function setList() {   // giữ danh sách cố định để câu không biến mất ngay khi vừa trả lời
   const t = fold(P.text.trim());
   P.list = pool(P.filter).filter(q => !t || (/^\d+$/.test(t) ? q.id % 1000 === +t : fold(q.text + ' ' + q.options.join(' ')).includes(t))).map(q => q.id);
-  P.i = 0; P.pick = {};
+  const g = !t && !/^(wrong|new)$/.test(P.filter) && DB.g[P.filter];   // quay lại nhóm đã ôn thì giữ câu trả lời
+  P.i = g ? Math.max(0, P.list.indexOf(g.id)) : 0; P.pick = g ? g.pick : {}; keep();
 }
 function practice() {
   const q = byId.get(P.list[P.i]);
   if (!q) return `<p>${P.filter === 'wrong' ? 'Chưa có câu sai nào. Làm vài câu hoặc một đề trước.' : P.filter === 'saved' ? 'Bạn chưa lưu câu nào.' : 'Không tìm thấy câu phù hợp.'}</p>`;
-  const show = q.id in P.pick;
-  return question(q, P.pick[q.id], show, `Câu ${P.i + 1}/${P.list.length}, ${num(q)}`) + `<div class="row move"><button class="ghost" data-act="pstep" data-v="-1"${P.i ? '' : ' disabled'}>Câu trước</button>${saveBtn(q.id)}<button class="main" data-act="pstep" data-v="1"${P.i < P.list.length - 1 ? '' : ' disabled'}>Câu sau</button></div>`;
+  const show = q.id in P.pick, n = P.list.filter(id => id in P.pick).length;
+  return question(q, P.pick[q.id], show, `Câu ${P.i + 1}/${P.list.length}, ${num(q)}`) + `<div class="row move"><button class="ghost" data-act="pstep" data-v="-1"${P.i ? '' : ' disabled'}>Câu trước</button>${saveBtn(q.id)}<button class="main" data-act="pstep" data-v="1"${P.i < P.list.length - 1 ? '' : ' disabled'}>Câu sau</button></div>${n ? `<p class="small dim redo">Đã trả lời ${n}/${P.list.length} câu, tự lưu trên trình duyệt này. <button class="ghost" data-act="predo">Làm lại nhóm này</button></p>` : ''}`;
 }
 
 /* ---------- Điều hướng và sự kiện ---------- */
@@ -177,12 +184,12 @@ function ask(text, yes, fn) { $('#dlg-text').textContent = text; $('#dlg-yes').t
 function pickAnswer(i) {
   const r = route();
   if (r === 'lam-bai' && DB.cur) { const c = DB.cur, id = c.ids[c.i]; if (i < byId.get(id).options.length) { c.ans[id] = i; save(); render(); } }
-  if (r === 'on-tap') { const id = P.list[P.i]; if (id && !(id in P.pick) && i < byId.get(id).options.length) { P.pick[id] = i; mark(id, i === byId.get(id).answer); save(); render(); } }
+  if (r === 'on-tap') { const id = P.list[P.i]; if (id && !(id in P.pick) && i < byId.get(id).options.length) { P.pick[id] = i; mark(id, i === byId.get(id).answer); keep(); render(); } }
 }
 function move(d) {
   const r = route(), lim = (x, n) => Math.max(0, Math.min(n - 1, x));
   if (r === 'lam-bai' && DB.cur) { DB.cur.i = lim(DB.cur.i + d, DB.cur.ids.length); save(); }
-  else if (r === 'on-tap') P.i = lim(P.i + d, P.list.length);
+  else if (r === 'on-tap') { P.i = lim(P.i + d, P.list.length); keep(); }
   else if (r === 'ket-qua' && V) V.i += V.i + d < 0 ? 0 : d;
   else return;
   render();
@@ -201,7 +208,8 @@ const acts = {
   open(v) { V = {rec: DB.hist[+v], i: 0, wrong: false}; go('ket-qua'); },
   save(v) { const id = +v; DB.saved = DB.saved.includes(id) ? DB.saved.filter(x => x !== id) : [...DB.saved, id]; save(); render(); },
   topic(v) { P.filter = v; P.text = ''; setList(); go('on-tap'); },
-  wipe() { ask('Xóa mọi kết quả, câu đã lưu và tiến độ ôn trên trình duyệt này? Không khôi phục được.', 'Xóa', () => { Object.assign(DB, {seen: {}, saved: [], hist: []}); V = null; P.list = null; save(); render(true); }); },
+  predo() { ask('Xóa các câu trả lời trong nhóm này để làm lại từ đầu? Kết quả thi và tiến độ vẫn giữ.', 'Làm lại', () => { P.pick = {}; P.i = 0; keep(); render(true); }); },
+  wipe() { ask('Xóa mọi kết quả, câu đã lưu và tiến độ ôn trên trình duyệt này? Không khôi phục được.', 'Xóa', () => { Object.assign(DB, {seen: {}, saved: [], hist: [], p: null, g: {}, v: null}); V = null; P = {filter: 'quytac', text: '', i: 0, pick: {}}; save(); render(true); }); },
   zoom(v) { $('#zoom-img').removeAttribute('src'); $('#zoom-img').setAttribute(SRC, v); $('#zoom').showModal(); }
 };
 function redo(r) { start(r.mode, r.no); DB.cur.ids = [...r.ids]; save(); render(true); }
@@ -233,6 +241,8 @@ Promise.all(['quy-che', 'cau-hoi-500', 'ghi-chu-500', 'diem-liet-500'].map(f => 
     R = r; Q = q; N = n; L = l; byId = new Map(Q.map(x => [x.id, x]));
     const ok = x => x.ids.every(id => byId.has(id));   // bỏ bài cũ làm từ bộ câu hỏi không còn dùng
     DB.hist = DB.hist.filter(ok); if (DB.cur && (!ok(DB.cur) || !R.modes.some(m => m.id === DB.cur.mode))) DB.cur = null;
+    if (DB.p?.list?.every(id => byId.has(id))) P = DB.p;
+    const rec = DB.v && DB.hist.find(x => x.at === DB.v.at); if (rec) V = {rec, i: DB.v.i, wrong: DB.v.wrong};
     render();
   })
   .catch(e => { app.innerHTML = `<p class="wait">Không tải được câu hỏi. Hãy tải lại trang. Nếu mở từ máy, cần chạy qua máy chủ web (xem README).<br><span class="small">${esc(e.message)}</span></p>`; });
