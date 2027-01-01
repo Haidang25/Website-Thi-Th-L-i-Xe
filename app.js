@@ -69,7 +69,7 @@ function noteBox(q) {
   const src = m ? `Đối chiếu với câu ${m[1]}, bộ 600 câu của Cục CSGT năm 2025.` : n ? `Nguồn: <a href="${esc(n[1])}" target="_blank" rel="noopener">${esc(n[0])}</a>.` : '';
   return `<div class="note ${g.loai}"><p><b>${LOAI[g.loai][0]}.</b> ${esc(g.text)}</p>${g.ten ? '<p class="small">Câu này còn dẫn tên Luật Giao thông đường bộ 2008, đã hết hiệu lực từ 01/01/2025.</p>' : ''}${src ? `<p class="small">${src}</p>` : ''}</div>`;
 }
-const saveBtn = id => `<button class="ghost" data-act="save" data-v="${id}" aria-pressed="${DB.saved.includes(id)}">${DB.saved.includes(id) ? 'Bỏ lưu câu này' : 'Lưu câu này'}</button>`;
+const saveBtn = id => `<button class="ghost" data-act="save" data-v="${id}" aria-pressed="${DB.saved.includes(id)}">${DB.saved.includes(id) ? 'Bỏ lưu' : 'Lưu câu'}</button>`;
 const art = `<svg viewBox="0 0 520 400" role="img" aria-label="Con đường với biển cấm, biển nguy hiểm và biển hiệu lệnh">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fe0" stop-opacity="0"/><stop offset="1" stop-color="#8cc4f5"/></linearGradient></defs>
 <path d="M0 60H520V250H0z" fill="url(#sky)"/>
