@@ -7,7 +7,7 @@ const TOPICS = {quytac: 'Quy tắc giao thông', vanhoa: 'Văn hóa, đạo đ�
 const KEY = 'thithu-b-v1';
 const DB = Object.assign({seen: {}, saved: [], hist: [], cur: null, mode: null, note: null}, load());
 const LOAI = {sai: ['Đáp án có vẻ sai', 'Trang vẫn chấm theo file, nhưng đáp án này có vẻ không đúng.'], luat: ['Luật đã đổi', 'Đáp án trong file không còn khớp với quy định hiện hành.'], xem: ['Cần xem lại', 'Câu chữ, hình hoặc mũi tên trong file chưa rõ.'], doi: ['Chi tiết đã đổi', 'Vẫn chọn đáp án này, nhưng quy định hiện hành khác ở một số chi tiết.'], ten: ['Tên luật cũ', 'Trang không thấy đáp án phải đổi, chỉ có tên luật đã cũ.']};
-let Q = [], byId = new Map(), R = null, N = null, paper = 0, notes = 'chinh';
+let Q = [], byId = new Map(), R = null, N = null, L = null, paper = 0, notes = 'chinh';
 let P = {filter: 'quytac', text: '', i: 0, pick: {}};   // ôn tập
 let V = null;                                            // {rec, i, wrong}: xem lại bài
 
@@ -16,7 +16,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch {
 const mode = id => R.modes.find(m => m.id === id) || R.modes[0];
 const num = q => `câu ${q.id - 1000} trong file`;   // id = 1000 + số câu trong file
 const ghi = q => N.cau[q.id - 1000];
-const modes = () => R.modes;
+const liet = id => id - 1000 in L.cau;   // câu điểm liệt
 const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const left = () => Math.max(0, Math.ceil((DB.cur.end - Date.now()) / 1000));
 
@@ -25,14 +25,17 @@ function rng(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.i
 function shuffle(list, rand) { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function makePaper(m, no) {
   const rand = no ? rng(no * 7919 + m.count) : Math.random, ids = [];
-  for (const [k, n] of Object.entries(m.mix)) {
-    ids.push(...shuffle(Q.filter(q => q.topic === k), rand).slice(0, n).map(q => q.id));
+  ids.push(...shuffle(Q.filter(q => liet(q.id)), rand).slice(0, m.liet).map(q => q.id));
+  for (const [k, n] of Object.entries(m.mix)) {   // các câu điểm liệt đã lấy tính vào số câu của chủ đề đó
+    const had = ids.filter(id => byId.get(id).topic === k).length;
+    ids.push(...shuffle(Q.filter(q => q.topic === k && !liet(q.id)), rand).slice(0, n - had).map(q => q.id));
   }
   return shuffle(ids, rand);
 }
 function grade(ids, ans, m) {
   const right = ids.filter(id => ans[id] === byId.get(id).answer).length;
-  return {right, pass: right >= m.pass};
+  const crit = ids.filter(id => liet(id) && ans[id] !== byId.get(id).answer);
+  return {right, crit, need: m.pass, pass: right >= m.pass && !crit.length};
 }
 function mark(id, ok) { const s = DB.seen[id] || [0, 0, 0]; s[ok ? 0 : 1]++; s[2] = ok ? 1 : 0; DB.seen[id] = s; }
 function start(modeId, no) {
@@ -50,8 +53,8 @@ function finish() {
 }
 
 /* ---------- Mảnh giao diện ---------- */
-function question(q, pick, show, label) {
-  return `<p class="dim small">${label} · ${TOPICS[q.topic]}${show && ghi(q) && ghi(q).loai !== 'ten' ? ` <span class="tag ${ghi(q).loai}">${LOAI[ghi(q).loai][0]}</span>` : ''}</p>
+function question(q, pick, show, label, tag = true) {
+  return `<p class="dim small">${label} · ${TOPICS[q.topic]}${tag && liet(q.id) ? ' <span class="tag">Điểm liệt</span>' : ''}${show && ghi(q) && ghi(q).loai !== 'ten' ? ` <span class="tag ${ghi(q).loai}">${LOAI[ghi(q).loai][0]}</span>` : ''}</p>
   <p class="q">${esc(q.text)}</p>
   ${q.image ? `<button class="pic${q.full ? ' full' : ''}" data-act="zoom" data-v="${esc(q.image)}" aria-label="Phóng to hình"><img ${SRC}="${esc(q.image)}" alt="${q.full ? 'Đề bài và các phương án' : 'Hình minh họa'}, câu ${num(q)}"></button>` : ''}
   <div>${q.options.map((o, i) => {
@@ -81,19 +84,17 @@ const art = `<svg viewBox="0 0 520 400" role="img" aria-label="Con đường v�
 /* ---------- Các trang ---------- */
 const views = {
   'trang-chu'() {
-    const today = new Date().toLocaleDateString('sv');
-    const ms = modes(), dm = (ms.find(m => m.id === DB.mode) || ms.find(m => m.from && m.from <= today) || ms[0]).id;
+    const m = R.modes[0];
     const c = DB.cur, n = Q.filter(q => DB.seen[q.id]).length;
     return `${c ? `<div class="resume"><div class="in"><p><b>Bạn đang làm dở một bài.</b> Đã trả lời ${Object.keys(c.ans).length}/${c.ids.length} câu, đồng hồ vẫn chạy.</p><button class="main" data-act="go" data-v="lam-bai">Làm tiếp</button></div></div>` : ''}
     <section class="hero"><div class="in"><div class="form">
       <h1>Thi thử lý thuyết lái xe hạng B</h1>
       <p>Dành cho cán bộ, chiến sĩ và học viên Công an nhân dân tự ôn.</p>
-      <fieldset><legend>Cách chấm</legend>${ms.map(m => `<label class="mode"><input type="radio" name="mode" id="m-${m.id}" value="${m.id}"${m.id === dm ? ' checked' : ''}><span><b>${esc(m.name)}</b><span>${m.count} câu, ${m.minutes} phút, đạt từ ${m.pass} câu đúng</span></span></label>`).join('')}</fieldset>
-      <p class="small" id="mode-note">${esc(mode(dm).note)}</p>
+      <div class="luat-thi"><b>${m.count} câu, ${m.minutes} phút</b><p>Đạt từ ${m.pass}/${m.count} câu đúng và không sai câu điểm liệt.</p></div>
       <div class="row"><select id="paper" aria-label="Chọn đề"><option value="0">Đề ngẫu nhiên</option>${Array.from({length: 20}, (_, i) => `<option value="${i + 1}"${paper === i + 1 ? ' selected' : ''}>Đề số ${i + 1}</option>`).join('')}</select><button class="go" data-act="start">Bắt đầu thi</button></div>
     </div>${art}</div></section>
     <section class="in"><h2>Ôn theo chủ đề</h2><p class="dim">Bạn đã làm ${n}/${Q.length} câu. Thanh xanh là số câu trả lời đúng ở lần gần nhất.</p>
-    <div class="topics">${[...Object.entries(TOPICS), ['wrong', 'Câu hay sai của tôi']].map(([k, name]) => {
+    <div class="topics">${[['liet', 'Câu điểm liệt'], ...Object.entries(TOPICS), ['wrong', 'Câu hay sai của tôi']].map(([k, name]) => {
       const list = pool(k), ok = list.filter(q => DB.seen[q.id]?.[2]).length;
       return `<button class="topic" data-act="topic" data-v="${k}"><b><span>${name}</span><span>${k === 'wrong' ? `${list.length} câu` : `${ok}/${list.length}`}</span></b>${k === 'wrong' ? '<span class="dim small">Các câu bạn trả lời sai ở lần gần nhất</span>' : `<div class="bar"><i style="width:${list.length ? ok / list.length * 100 : 0}%"></i></div>`}</button>`;
     }).join('')}</div></section>`;
@@ -102,7 +103,7 @@ const views = {
     const c = DB.cur; if (!c) return go('trang-chu');
     const q = byId.get(c.ids[c.i]), m = mode(c.mode), done = Object.keys(c.ans).length, fl = c.flag.includes(q.id);
     return `<div class="status"><div class="in"><span><b>${c.no ? `Đề số ${c.no}` : 'Đề ngẫu nhiên'}</b> <span class="dim small">${done}/${m.count} câu đã làm</span></span><span class="time" id="time" role="timer">${clock(left())}</span><button class="main" data-act="submit">Nộp bài</button></div></div>
-    <div class="in exam"><section>${question(q, c.ans[q.id], false, `Câu ${c.i + 1}/${m.count}`)}
+    <div class="in exam"><section>${question(q, c.ans[q.id], false, `Câu ${c.i + 1}/${m.count}`, false)}
       <div class="row move"><button class="ghost" data-act="step" data-v="-1"${c.i ? '' : ' disabled'}>Câu trước</button><button class="ghost" data-act="flag" aria-pressed="${fl}">${fl ? 'Bỏ đánh dấu' : 'Đánh dấu'}</button><button class="main" data-act="step" data-v="1"${c.i < m.count - 1 ? '' : ' disabled'}>Câu sau</button></div></section>
     <aside><h2>Bảng câu hỏi</h2><div class="grid">${c.ids.map((id, i) => `<button data-act="jump" data-v="${i}" aria-label="Câu ${i + 1}${id in c.ans ? ', đã làm' : ''}${c.flag.includes(id) ? ', đánh dấu' : ''}" class="${id in c.ans ? 'done ' : ''}${c.flag.includes(id) ? 'flag ' : ''}${i === c.i ? 'cur' : ''}">${i + 1}</button>`).join('')}</div><p class="dim small">Chấm vàng là câu đánh dấu xem lại. Trên máy tính, bấm phím 1 đến 4 để chọn, mũi tên để chuyển câu.</p></aside></div>`;
   },
@@ -111,19 +112,20 @@ const views = {
     const r = V.rec, m = mode(r.mode), ok = id => r.ans[id] === byId.get(id).answer;
     const list = V.wrong ? r.ids.filter(id => !ok(id)) : r.ids; V.i = Math.max(0, Math.min(V.i, list.length - 1));
     const q = byId.get(list[V.i]);
-    const why = r.pass ? `Cần ${m.pass} câu đúng.` : `Còn thiếu ${m.pass - r.right} câu để đạt mức ${m.pass}.`;
+    const need = r.need || {cand: 26, cand2027: 45}[r.mode] || m.pass, crit = r.crit || [];   // bài cũ giữ mức đạt lúc làm bài
+    const why = (crit.length ? `Bạn ${crit.some(id => id in r.ans) ? 'sai' : 'bỏ trống'} câu điểm liệt (câu ${crit.map(id => r.ids.indexOf(id) + 1).join(', ')}) nên không đạt.` : '') + (r.right < need ? ` Còn thiếu ${need - r.right} câu để đạt mức ${need}.` : r.pass ? `Cần ${need} câu đúng.` : '');
     return `<section class="verdict${r.pass ? ' pass' : ''}"><div class="in"><div><h1>${r.pass ? 'Đạt' : 'Chưa đạt'}</h1><p>${why} Thời gian làm bài ${clock(r.used)}.</p></div><strong>${r.right}/${r.ids.length}</strong></div></section>
     <div class="in"><h2>Kết quả theo chủ đề</h2><div class="topics">${Object.entries(TOPICS).map(([k, name]) => { const t = r.ids.filter(id => byId.get(id).topic === k), g = t.filter(ok).length; return `<div class="topic"><b><span>${name}</span><span>${g}/${t.length}</span></b><div class="bar"><i style="width:${t.length ? g / t.length * 100 : 0}%"></i></div></div>`; }).join('')}</div>
-    <div class="row" style="margin:20px 0 34px"><button class="main" data-act="again">Làm đề khác</button><button class="ghost" data-act="retry">Làm lại đề này</button></div>
+    <div class="row" style="margin:20px 0 34px"><button class="main" data-act="again">Làm đề khác</button>${r.ids.length === m.count ? '<button class="ghost" data-act="retry">Làm lại đề này</button>' : ''}</div>
     <div class="exam"><section><h2>Xem lại bài</h2>${q ? question(q, r.ans[q.id], true, `Câu ${r.ids.indexOf(q.id) + 1}, ${num(q)}${q.id in r.ans ? '' : ', bạn bỏ trống'}`) + `<div class="row move"><button class="ghost" data-act="vstep" data-v="-1"${V.i ? '' : ' disabled'}>Câu trước</button>${saveBtn(q.id)}<button class="main" data-act="vstep" data-v="1"${V.i < list.length - 1 ? '' : ' disabled'}>Câu sau</button></div>` : '<p>Không có câu sai nào.</p>'}</section>
     <aside><button class="ghost" data-act="vwrong" aria-pressed="${V.wrong}">${V.wrong ? 'Hiện tất cả câu' : 'Chỉ hiện câu sai'}</button><div class="grid">${list.map((id, i) => `<button data-act="vjump" data-v="${i}" aria-label="Câu ${r.ids.indexOf(id) + 1}, ${ok(id) ? 'đúng' : 'sai'}" class="${ok(id) ? 'ok' : 'no'}${i === V.i ? ' cur' : ''}">${r.ids.indexOf(id) + 1}</button>`).join('')}</div></aside></div></div>`;
   },
   'on-tap'() {
-    return `<div class="in"><h1>Ôn tập ${Q.length} câu</h1><div class="filters"><label>Nhóm câu hỏi<select id="p-filter">${[['all', 'Tất cả các câu'], ...Object.entries(TOPICS), ['wrong', 'Câu hay sai của tôi'], ['saved', 'Câu đã lưu'], ['new', 'Câu chưa làm'], ['note', 'Câu có ghi chú']].map(([k, n]) => `<option value="${k}"${k === P.filter ? ' selected' : ''}>${n}</option>`).join('')}</select></label><label>Tìm theo từ hoặc số câu<input type="search" id="p-text" value="${esc(P.text)}" placeholder="Ví dụ: vòng xuyến, hoặc 306"></label></div><div id="p-body">${practice()}</div></div>`;
+    return `<div class="in"><h1>Ôn tập ${Q.length} câu</h1><div class="filters"><label>Nhóm câu hỏi<select id="p-filter">${[['all', 'Tất cả các câu'], ['liet', `Câu điểm liệt (${pool('liet').length})`], ...Object.entries(TOPICS), ['wrong', 'Câu hay sai của tôi'], ['saved', 'Câu đã lưu'], ['new', 'Câu chưa làm'], ['note', 'Câu có ghi chú']].map(([k, n]) => `<option value="${k}"${k === P.filter ? ' selected' : ''}>${n}</option>`).join('')}</select></label><label>Tìm theo từ hoặc số câu<input type="search" id="p-text" value="${esc(P.text)}" placeholder="Ví dụ: vòng xuyến, hoặc 306"></label></div><p class="small dim" id="p-note"${P.filter === 'liet' ? '' : ' hidden'}>Danh sách này do trang đối chiếu với 60 câu điểm liệt của Cục CSGT, chưa phải danh sách chính thức của bộ 500 câu.</p><div id="p-body">${practice()}</div></div>`;
   },
   'lich-su'() {
     const h = DB.hist, p = h.filter(r => r.pass).length;
-    return `<div class="in"><h1>Kết quả của bạn</h1>${h.length ? `<p>Đạt ${p} trong ${h.length} bài gần nhất.</p><ul class="hist">${h.map((r, i) => `<li><strong>${r.right}/${r.ids.length}</strong><span><span class="${r.pass ? 'pass-t">Đạt' : 'fail-t">Chưa đạt'}</span><br><span class="small dim">${esc(mode(r.mode).name)}, ${r.no ? `đề số ${r.no}` : 'đề ngẫu nhiên'}, ${new Date(r.at).toLocaleString('vi-VN', {dateStyle: 'short', timeStyle: 'short'})}</span></span><button class="ghost" data-act="open" data-v="${i}">Xem lại bài</button></li>`).join('')}</ul><button class="ghost" data-act="wipe">Xóa kết quả và tiến độ</button>` : '<p>Chưa có bài nào. Làm một đề để xem điểm và các câu cần ôn.</p><button class="main" data-act="go" data-v="trang-chu">Chọn đề thi</button>'}</div>`;
+    return `<div class="in"><h1>Kết quả của bạn</h1>${h.length ? `<p>Đạt ${p} trong ${h.length} bài gần nhất.</p><ul class="hist">${h.map((r, i) => `<li><strong>${r.right}/${r.ids.length}</strong><span><span class="${r.pass ? 'pass-t">Đạt' : 'fail-t">Chưa đạt'}</span><br><span class="small dim">${r.no ? `đề số ${r.no}` : 'đề ngẫu nhiên'}, ${new Date(r.at).toLocaleString('vi-VN', {dateStyle: 'short', timeStyle: 'short'})}</span></span><button class="ghost" data-act="open" data-v="${i}">Xem lại bài</button></li>`).join('')}</ul><button class="ghost" data-act="wipe">Xóa kết quả và tiến độ</button>` : '<p>Chưa có bài nào. Làm một đề để xem điểm và các câu cần ôn.</p><button class="main" data-act="go" data-v="trang-chu">Chọn đề thi</button>'}</div>`;
   },
   'luu-y'() {
     const all = Q.filter(ghi), cnt = k => all.filter(q => ghi(q).loai === k).length;
@@ -135,16 +137,16 @@ const views = {
   },
   'quy-che'() {
     const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
-    return `<div class="in"><h1>Quy chế thi và nguồn</h1><p>Thi trong Công an nhân dân có thông tư riêng, khác kỳ thi dân sự. Trang kiểm tra lần cuối ngày ${esc(R.checked)}.</p>
-    <div class="rules">${R.modes.map(m => `<div><b>${esc(m.name)}</b><strong>${m.pass}/${m.count} câu</strong><p>${m.minutes} phút. ${esc(m.note)}</p></div>`).join('')}</div>
-    <div class="note"><p><b>Điểm cần hỏi lại đơn vị tổ chức sát hạch:</b> Thông tư 109/2026 thay Thông tư 66/2024 từ 01/7/2026, còn cách công nhận kết quả lý thuyết mới áp dụng từ 01/7/2027. Phần chuyển tiếp không nêu rõ mức 26/30 của thông tư cũ có còn dùng trong khoảng giữa hay không.</p></div>
-    <h3>Câu điểm liệt</h3><p>Điều khoản chấm lý thuyết CAND mà trang tra được không nhắc đến điểm liệt, nên trang không tính.</p>
+    return `<div class="in"><h1>Quy chế thi và nguồn</h1><p>Trang kiểm tra văn bản lần cuối ngày ${esc(R.checked)}.</p>
+    <div class="rules">${R.modes.map(m => `<div><b>${esc(m.name)}</b><strong>${m.pass}/${m.count} câu</strong><p>${m.minutes} phút, mỗi đề có ${m.liet} câu điểm liệt. ${esc(m.note)}</p></div>`).join('')}</div>
+    <div class="note"><p><b>Nên hỏi lại đơn vị tổ chức thi:</b> văn bản hợp nhất 15/VBHN-BCA mà trang tra được ghi mức 26/30 và không nhắc đến câu điểm liệt. Trang chấm theo mức 27/30, chặt hơn.</p></div>
+    <h3>Câu điểm liệt</h3><p>File của bộ 500 câu không đánh dấu câu nào là điểm liệt. Trang chọn ${pool('liet').length} câu có nội dung trùng hoặc gần trùng với 60 câu điểm liệt trong bộ 600 câu của Cục CSGT. Đây chưa phải danh sách chính thức của bộ 500. Khi thi, câu điểm liệt không được báo trước, chỉ hiện sau khi nộp bài. Xem và luyện ở <a href="#on-tap" data-act="topic" data-v="liet">nhóm Câu điểm liệt</a>.</p>
     <h3>Bộ 500 câu</h3><p>Câu hỏi và đáp án lấy từ 4 file PowerPoint, gồm 260 câu chữ và 240 câu dạng hình. Trang luôn chấm theo đáp án trong file, kể cả khi đáp án có vẻ sai hoặc luật đã đổi. Những câu đó có ghi chú, xem ở <a href="#luu-y">Câu cần lưu ý</a>.</p><p>Các file này dẫn Luật Giao thông đường bộ 2008 và hạng bằng cũ. Trang chưa tìm thấy tỷ lệ chủ đề chính thức cho đề thi từ bộ này nên đang chia theo số câu mỗi phần.</p>
-    <h3>Văn bản</h3><p>${a('https://congbao.chinhphu.vn/van-ban/thong-tu-so-109-2026-tt-bca-470056/67076.htm', 'Thông tư 109/2026/TT-BCA')} về sát hạch lái xe trong CAND<br>${a('https://lawplayer.com/vn/article/vn-vbpl-178044/e0029', 'Văn bản hợp nhất 15/VBHN-BCA')} của Thông tư 66/2024 và 13/2025<br>${a('https://dantri.com.vn/o-to-xe-may/quy-trinh-sat-hach-lai-xe-nam-2027-co-gi-moi-20270101013950643.htm', 'Bài tóm tắt Thông tư 108/2026/TT-BCA')} trên báo Dân trí</p></div>`;
+    <h3>Văn bản</h3><p>${a('https://congbao.chinhphu.vn/van-ban/thong-tu-so-109-2026-tt-bca-470056/67076.htm', 'Thông tư 109/2026/TT-BCA')} về sát hạch lái xe trong CAND<br>${a('https://lawplayer.com/vn/article/vn-vbpl-178044/e0029', 'Văn bản hợp nhất 15/VBHN-BCA')} của Thông tư 66/2024 và 13/2025</p></div>`;
   }
 };
 function pool(k) {
-  return Q.filter(q => k === 'all' || (k === 'note' ? ghi(q) && ghi(q).loai !== 'ten' : k === 'wrong' ? DB.seen[q.id] && !DB.seen[q.id][2] : k === 'saved' ? DB.saved.includes(q.id) : k === 'new' ? !DB.seen[q.id] : q.topic === k));
+  return Q.filter(q => k === 'all' || (k === 'liet' ? liet(q.id) : k === 'note' ? ghi(q) && ghi(q).loai !== 'ten' : k === 'wrong' ? DB.seen[q.id] && !DB.seen[q.id][2] : k === 'saved' ? DB.saved.includes(q.id) : k === 'new' ? !DB.seen[q.id] : q.topic === k));
 }
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 function setList() {   // giữ danh sách cố định để câu không biến mất ngay khi vừa trả lời
@@ -188,7 +190,7 @@ function move(d) {
 const acts = {
   go: v => go(v), pick: v => pickAnswer(+v), step: v => move(+v), pstep: v => move(+v), vstep: v => move(+v),
   start() {
-    const m = app.querySelector('[name=mode]:checked').value, n = +$('#paper').value;
+    const m = R.modes[0].id, n = +$('#paper').value;
     if (DB.cur) ask('Bắt đầu đề mới sẽ bỏ bài đang làm dở.', 'Bắt đầu đề mới', () => start(m, n)); else start(m, n);
   },
   jump(v) { DB.cur.i = +v; save(); render(); },
@@ -205,12 +207,11 @@ const acts = {
 function redo(r) { start(r.mode, r.no); DB.cur.ids = [...r.ids]; save(); render(true); }
 app.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) acts[b.dataset.act](b.dataset.v); });
 app.addEventListener('change', e => {
-  if (e.target.name === 'mode') { DB.mode = e.target.value; save(); $('#mode-note').textContent = mode(DB.mode).note; }
   if (e.target.id === 'n-filter') { notes = e.target.value; render(); $('#n-filter').focus({preventScroll: true}); }
   if (e.target.id === 'paper') paper = +e.target.value;
-  if (e.target.id === 'p-filter') { P.filter = e.target.value; setList(); $('#p-body').innerHTML = practice(); }
+  if (e.target.id === 'p-filter') { P.filter = e.target.value; setList(); $('#p-note').hidden = P.filter !== 'liet'; $('#p-body').innerHTML = practice(); }
 });
-app.addEventListener('input', e => { if (e.target.id === 'p-text') { P.text = e.target.value; if (P.text.trim() && P.filter !== 'all') { P.filter = 'all'; $('#p-filter').value = 'all'; } setList(); $('#p-body').innerHTML = practice(); } });
+app.addEventListener('input', e => { if (e.target.id === 'p-text') { P.text = e.target.value; if (P.text.trim() && P.filter !== 'all') { P.filter = 'all'; $('#p-filter').value = 'all'; } setList(); $('#p-note').hidden = P.filter !== 'liet'; $('#p-body').innerHTML = practice(); } });
 $('#dlg-no').onclick = () => $('#dlg').close();
 $('#dlg-yes').onclick = () => { $('#dlg').close(); onYes?.(); };
 $('#zoom-close').onclick = () => $('#zoom').close();
@@ -226,12 +227,12 @@ setInterval(() => {
   if (!s) finish();
 }, 500);
 
-const get = u => fetch(u).then(r => { if (!r.ok) throw Error(u + ' ' + r.status); return r.json(); });
-Promise.all(['quy-che', 'cau-hoi-500', 'ghi-chu-500'].map(f => get(`data/${f}.json`)))
-  .then(([r, q, n]) => {
-    R = r; Q = q; N = n; byId = new Map(Q.map(x => [x.id, x]));
+const get = u => fetch(u, {cache: 'no-cache'}).then(r => { if (!r.ok) throw Error(u + ' ' + r.status); return r.json(); });
+Promise.all(['quy-che', 'cau-hoi-500', 'ghi-chu-500', 'diem-liet-500'].map(f => get(`data/${f}.json`)))
+  .then(([r, q, n, l]) => {
+    R = r; Q = q; N = n; L = l; byId = new Map(Q.map(x => [x.id, x]));
     const ok = x => x.ids.every(id => byId.has(id));   // bỏ bài cũ làm từ bộ câu hỏi không còn dùng
-    DB.hist = DB.hist.filter(ok); if (DB.cur && !ok(DB.cur)) DB.cur = null;
+    DB.hist = DB.hist.filter(ok); if (DB.cur && (!ok(DB.cur) || !R.modes.some(m => m.id === DB.cur.mode))) DB.cur = null;
     render();
   })
   .catch(e => { app.innerHTML = `<p class="wait">Không tải được câu hỏi. Hãy tải lại trang. Nếu mở từ máy, cần chạy qua máy chủ web (xem README).<br><span class="small">${esc(e.message)}</span></p>`; });
