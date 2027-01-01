@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thi thử lý thuyết hạng B</title>
+<meta name="claude:search" content="Website thi thử lý thuyết lái xe hạng B cho người học trong Công an nhân dân, không phải trang chính thức. Người học làm đề 30 hoặc 50 câu có đồng hồ, chấm điểm, xem lại câu sai, ôn 500 câu theo chủ đề và xem ghi chú ở những câu có đáp án cần lưu ý hoặc luật đã đổi. Giao diện xanh biển báo giao thông, có hình biển báo và sa hình.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#trang-chu"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fff"/><circle cx="16" cy="16" r="13" fill="#0b4ea2"/><path d="M16 7l7 8h-4.5v10h-5V15H9z" fill="#fff"/></svg>Thi thử hạng B</a>
+  <nav aria-label="Chính">
+    <a href="#trang-chu">Thi thử</a><a href="#on-tap">Ôn tập</a><a href="#luu-y">Lưu ý</a><a href="#lich-su">Kết quả</a><a href="#quy-che">Quy chế</a>
+  </nav>
+</header>
+<main id="app" tabindex="-1"><p class="wait">Đang tải câu hỏi…</p></main>
+<footer>
+  <p><b>Đây không phải trang chính thức của Bộ Công an hay Cục Cảnh sát giao thông.</b> Kết quả chỉ để tự luyện.</p>
+  <p>Trang không hỏi số hiệu, đơn vị hay căn cước. Bài làm chỉ lưu trong trình duyệt của bạn.</p>
+</footer>
+<dialog id="dlg"><p id="dlg-text"></p><div class="row"><button id="dlg-no" class="ghost">Quay lại</button><button id="dlg-yes" class="main">Đồng ý</button></div></dialog>
+<dialog id="zoom"><img id="zoom-img" alt=""><button id="zoom-close" class="ghost">Đóng hình</button></dialog>
+<script src="app.js"></script>
+</body>
+</html>

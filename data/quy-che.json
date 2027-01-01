@@ -1,0 +1,38 @@
+{
+  "checked": "01/01/2027",
+  "modes": [
+    {
+      "id": "cand",
+      "name": "CAND, quy định hiện có",
+      "count": 30,
+      "minutes": 20,
+      "pass": 26,
+      "mix": {
+        "quytac": 8,
+        "bienbao": 8,
+        "cautao": 2,
+        "kythuat": 3,
+        "sahinh": 7,
+        "vanhoa": 2
+      },
+      "note": "Theo Thông tư 66/2024/TT-BCA (sửa bởi 13/2025). Cần hỏi lại đơn vị tổ chức thi, xem mục Quy chế."
+    },
+    {
+      "id": "cand2027",
+      "from": "2027-07-01",
+      "name": "CAND từ 01/7/2027",
+      "count": 50,
+      "minutes": 33,
+      "pass": 45,
+      "mix": {
+        "quytac": 12,
+        "bienbao": 12,
+        "cautao": 3,
+        "kythuat": 6,
+        "sahinh": 12,
+        "vanhoa": 5
+      },
+      "note": "Số câu, thời gian, điểm đạt theo Thông tư 108/2026/TT-BCA. Tỷ lệ chủ đề là tạm tính vì chưa thấy bộ câu hỏi mới."
+    }
+  ]
+}

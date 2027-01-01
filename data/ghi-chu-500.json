@@ -1,0 +1,424 @@
+{
+ "kiem_tra": "01/01/2027",
+ "nguon": {
+  "luat36": [
+   "Luật Trật tự, an toàn giao thông đường bộ (văn bản hợp nhất 55/VBHN-VPQH năm 2026)",
+   "https://thuvienphapluat.vn/van-ban/Giao-thong-Van-tai/Van-ban-hop-nhat-55-VBHN-VPQH-2026-Luat-Trat-tu-an-toan-giao-thong-duong-bo-698683.aspx"
+  ],
+  "luat118": [
+   "Luật 118/2025/QH15, theo bài của VnExpress",
+   "https://vnexpress.net/loat-quy-dinh-moi-ve-giao-thong-tu-1-7-5091721.html"
+  ],
+  "tt38": [
+   "Thông tư 38/2024/TT-BGTVT, theo bản tóm tắt",
+   "https://thilaixe.com/blog/meo-toc-do-khoang-cach-an-toan/"
+  ],
+  "nd168": [
+   "Nghị định 168/2024/NĐ-CP, theo Thư viện Pháp luật",
+   "https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/chinh-sach-moi/77909/lap-them-den-tro-sang-thi-bi-phat-bao-nhieu-tien-doi-voi-o-to-theo-nghi-dinh-168-2024"
+  ],
+  "qcvn41": [
+   "Ý nghĩa biển báo cấm, theo LuatVietnam",
+   "https://luatvietnam.vn/tin-phap-luat/66-bien-bao-cam-moi-nhat-230-27758-article.html"
+  ]
+ },
+ "cau": {
+  "1": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "2": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "3": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "4": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "5": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "6": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "7": {
+   "loai": "xem",
+   "text": "Trong file, mũi tên nằm giữa hai phương án nên trang phải suy ra là phương án 1. Nội dung đáp án khớp với khoản 9 Điều 2 của luật hiện hành.",
+   "nguon": "luat36",
+   "ten": true
+  },
+  "10": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "11": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "12": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "13": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "14": {
+   "loai": "xem",
+   "text": "Trong file, mũi tên nằm giữa hai phương án nên trang phải suy ra là phương án 2. Nội dung đáp án khớp với khoản 17 Điều 9 của luật hiện hành.",
+   "nguon": "luat36",
+   "ten": true
+  },
+  "15": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "16": {
+   "loai": "xem",
+   "text": "Trong file, mũi tên nằm giữa hai phương án nên trang phải suy ra là phương án 2. Nội dung đáp án khớp với khoản 15 Điều 9 của luật hiện hành.",
+   "nguon": "luat36",
+   "ten": true
+  },
+  "17": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "18": {
+   "loai": "xem",
+   "text": "Trong file, mũi tên nằm giữa hai phương án nên trang phải suy ra là phương án 2. Phương án “Đúng” là phương án hợp lý nhất theo nội dung câu hỏi.",
+   "nguon": ""
+  },
+  "21": {
+   "loai": "doi",
+   "text": "Mốc 70 km/h không còn. Luật hiện hành cấm xe máy chuyên dùng có tốc độ thiết kế nhỏ hơn tốc độ tối thiểu của đường cao tốc, và cấm thêm xe bốn bánh có gắn động cơ (khoản 3 Điều 25).",
+   "nguon": "luat36",
+   "ten": true
+  },
+  "22": {
+   "loai": "doi",
+   "text": "Khi gặp sự cố phải đưa xe vào làn dừng khẩn cấp và bật đèn khẩn cấp. Nếu không di chuyển được, đặt biển hoặc đèn cảnh báo phía sau xe tối thiểu 150 m và báo Cảnh sát giao thông (khoản 2 Điều 25).",
+   "nguon": "luat36",
+   "ten": true
+  },
+  "23": {
+   "loai": "doi",
+   "text": "Luật hiện hành yêu cầu thêm đèn cảnh báo màu vàng nhấp nháy, ngoài biển báo hiệu (khoản 1 Điều 29).",
+   "nguon": "luat36"
+  },
+  "25": {
+   "loai": "luat",
+   "text": "Luật hiện hành không cho dừng, đỗ xe trong hầm đường bộ, trừ khi gặp sự cố hoặc bất khả kháng. Xe cơ giới phải bật đèn chiếu gần. Đáp án trong file còn ghi “chỉ được dừng xe, đỗ xe ở nơi quy định” (Điều 26).",
+   "nguon": "luat36"
+  },
+  "28": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "35": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "36": {
+   "loai": "doi",
+   "text": "Luật hiện hành cho đi tiếp khi xe đang ở trên vạch dừng hoặc đã qua vạch dừng lúc đèn vàng. Trường hợp “đã quá gần vạch dừng nếu dừng lại thấy nguy hiểm” không còn trong luật (khoản 4 Điều 11).",
+   "nguon": "luat36"
+  },
+  "38": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "39": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "40": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "41": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "42": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "43": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "46": {
+   "loai": "doi",
+   "text": "Ngoài mức 20 m trên đường phố hẹp, luật bổ sung mức 40 m trên đường chỉ có một làn xe cơ giới mỗi chiều (khoản 4 Điều 18).",
+   "nguon": "luat36",
+   "ten": true
+  },
+  "49": {
+   "loai": "luat",
+   "text": "Luật hiện hành liệt kê các nơi cấm quay đầu xe (khoản 4 Điều 15). Trang không thấy còn quy định riêng rằng trong khu dân cư chỉ được quay đầu ở nơi đường giao nhau và nơi có biển cho phép.",
+   "nguon": "luat36"
+  },
+  "50": {
+   "loai": "doi",
+   "text": "Luật hiện hành bổ sung đường một chiều vào nơi cấm quay đầu xe và cấm lùi xe (Điều 15, Điều 16).",
+   "nguon": "luat36"
+  },
+  "51": {
+   "loai": "doi",
+   "text": "Luật hiện hành bổ sung đường một chiều vào nơi cấm quay đầu xe và cấm lùi xe (Điều 15, Điều 16).",
+   "nguon": "luat36"
+  },
+  "52": {
+   "loai": "luat",
+   "text": "Trường hợp “xe điện đang chạy giữa đường” không còn trong luật. Chỉ còn hai trường hợp: xe phía trước có tín hiệu rẽ trái hoặc đang rẽ trái, và xe chuyên dùng đang làm việc mà không thể vượt bên trái (khoản 2 Điều 14). Vì vậy “Cả ba ý trên” không còn đúng.",
+   "nguon": "luat36",
+   "ten": true
+  },
+  "53": {
+   "loai": "doi",
+   "text": "Luật hiện hành cấm vượt ở đường vòng và đầu dốc khi tầm nhìn bị hạn chế, không cấm mọi trường hợp (khoản 6 Điều 14).",
+   "nguon": "luat36"
+  },
+  "60": {
+   "loai": "doi",
+   "text": "Trên đường cao tốc, xe ưu tiên chỉ được đi ngược chiều ở làn dừng khẩn cấp (khoản 4 Điều 27).",
+   "nguon": "luat36"
+  },
+  "61": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "62": {
+   "loai": "doi",
+   "text": "Danh sách xe ưu tiên có thêm xe của Viện kiểm sát đi làm nhiệm vụ khẩn cấp và đoàn xe tang. Riêng đoàn xe tang không có các quyền nêu trong câu hỏi (Điều 27).",
+   "nguon": "luat36"
+  },
+  "65": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "66": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "69": {
+   "loai": "doi",
+   "text": "Luật hiện hành nhấn mạnh việc phải làm ngay là báo hiệu để dừng tàu khi xe chưa thể ra khỏi phạm vi an toàn đường sắt (khoản 3 Điều 24).",
+   "nguon": "luat36",
+   "ten": true
+  },
+  "70": {
+   "loai": "luat",
+   "text": "Điều 24 hiện hành không nêu khoảng cách 5 m tính từ ray. Người tham gia giao thông phải dừng về bên phải đường của mình, trước vạch dừng xe.",
+   "nguon": "luat36",
+   "ten": true
+  },
+  "71": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "72": {
+   "loai": "doi",
+   "text": "Điều 24 hiện hành không còn nêu mức 5 m tính từ ray. Người lái phải dừng trước vạch dừng xe, quan sát hai phía và chỉ đi qua khi không có tàu.",
+   "nguon": "luat36",
+   "ten": true
+  },
+  "78": {
+   "loai": "doi",
+   "text": "Mốc 30 chỗ đã đổi thành 28 chỗ, không kể chỗ người lái. Mức tốc độ không đổi (Thông tư 38/2024).",
+   "nguon": "tt38"
+  },
+  "79": {
+   "loai": "doi",
+   "text": "Mốc 30 chỗ đã đổi thành 28 chỗ, không kể chỗ người lái. Mức tốc độ không đổi (Thông tư 38/2024).",
+   "nguon": "tt38"
+  },
+  "80": {
+   "loai": "doi",
+   "text": "Mốc 30 chỗ đã đổi thành 28 chỗ, không kể chỗ người lái. Mức tốc độ không đổi (Thông tư 38/2024).",
+   "nguon": "tt38"
+  },
+  "81": {
+   "loai": "doi",
+   "text": "Mốc 30 chỗ đã đổi thành 28 chỗ, không kể chỗ người lái. Mức tốc độ không đổi (Thông tư 38/2024).",
+   "nguon": "tt38"
+  },
+  "82": {
+   "loai": "doi",
+   "text": "Ô tô đầu kéo kéo sơ mi rơ moóc xi téc đã chuyển sang nhóm chậm hơn: 60 km/h trên đường đôi, 50 km/h trên đường hai chiều. Các mức khác không đổi (Thông tư 38/2024).",
+   "nguon": "tt38"
+  },
+  "83": {
+   "loai": "doi",
+   "text": "Ô tô đầu kéo kéo sơ mi rơ moóc xi téc đã chuyển sang nhóm chậm hơn: 60 km/h trên đường đôi, 50 km/h trên đường hai chiều. Các mức khác không đổi (Thông tư 38/2024).",
+   "nguon": "tt38"
+  },
+  "84": {
+   "loai": "doi",
+   "text": "Ô tô đầu kéo kéo sơ mi rơ moóc xi téc đã chuyển sang nhóm chậm hơn: 60 km/h trên đường đôi, 50 km/h trên đường hai chiều. Các mức khác không đổi (Thông tư 38/2024).",
+   "nguon": "tt38"
+  },
+  "85": {
+   "loai": "doi",
+   "text": "Ô tô đầu kéo kéo sơ mi rơ moóc xi téc đã chuyển sang nhóm chậm hơn: 60 km/h trên đường đôi, 50 km/h trên đường hai chiều. Các mức khác không đổi (Thông tư 38/2024).",
+   "nguon": "tt38"
+  },
+  "95": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "96": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "97": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "98": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "99": {
+   "loai": "ten",
+   "text": "Câu này dẫn tên Luật Giao thông đường bộ 2008. Luật này hết hiệu lực từ 01/01/2025, thay bằng Luật Trật tự, an toàn giao thông đường bộ và Luật Đường bộ.",
+   "nguon": "luat36"
+  },
+  "100": {
+   "loai": "doi",
+   "text": "Giấy tờ đã tích hợp vào tài khoản định danh điện tử (VNeID) thì có thể xuất trình qua tài khoản đó (khoản 3 Điều 56).",
+   "nguon": "luat36"
+  },
+  "101": {
+   "loai": "luat",
+   "text": "Từ 01/7/2026, Luật 118/2025/QH15 bỏ mức 10 giờ lái xe trong một ngày. Lái xe kinh doanh vận tải và vận tải nội bộ không được lái liên tục quá 4 giờ, thời gian làm việc theo Bộ luật Lao động. Không còn phương án nào đúng trọn vẹn.",
+   "nguon": "luat118",
+   "ten": true
+  },
+  "102": {
+   "loai": "luat",
+   "text": "Hạng bằng đã đổi. Xe tải trên 3.500 kg đến 7.500 kg thuộc hạng C1, từ đủ 18 tuổi. Xe tải trên 7.500 kg thuộc hạng C và hạng BE (thay FB2), từ đủ 21 tuổi. Mức 21 tuổi chỉ còn đúng với hạng C và BE (Điều 57, Điều 59).",
+   "nguon": "luat36"
+  },
+  "103": {
+   "loai": "luat",
+   "text": "Hạng D hiện dùng cho xe chở người trên 29 chỗ, không kể người lái, và xe giường nằm. Xe trên 8 đến 16 chỗ là hạng D1, trên 16 đến 29 chỗ là hạng D2. Không còn phương án nào đúng (Điều 57).",
+   "nguon": "luat36"
+  },
+  "104": {
+   "loai": "luat",
+   "text": "Hệ thống hạng bằng mới không còn hạng A4 và B2. Hiện hạng A1, A, B1 không thời hạn; hạng B và C1 có thời hạn 10 năm; các hạng ô tô còn lại 5 năm (Điều 57).",
+   "nguon": "luat36"
+  },
+  "105": {
+   "loai": "doi",
+   "text": "Xe chở người trên 29 chỗ (không kể người lái) nay là hạng D, không còn hạng E và FD. Tuổi tối thiểu vẫn là 27 (Điều 57, Điều 59).",
+   "nguon": "luat36"
+  },
+  "106": {
+   "loai": "doi",
+   "text": "Nay chia thành hạng D1 (trên 8 đến 16 chỗ) và D2 (trên 16 đến 29 chỗ); hạng FC thành CE. Tuổi tối thiểu vẫn là 24 (Điều 57, Điều 59).",
+   "nguon": "luat36"
+  },
+  "107": {
+   "loai": "doi",
+   "text": "Hạng B1 số tự động và B2 cũ nay thay bằng hạng B: xe chở người đến 8 chỗ không kể người lái, xe tải và chuyên dùng có khối lượng toàn bộ theo thiết kế đến 3.500 kg (Điều 57).",
+   "nguon": "luat36"
+  },
+  "108": {
+   "loai": "doi",
+   "text": "Hạng B1 số tự động và B2 cũ nay thay bằng hạng B: xe chở người đến 8 chỗ không kể người lái, xe tải và chuyên dùng có khối lượng toàn bộ theo thiết kế đến 3.500 kg (Điều 57).",
+   "nguon": "luat36"
+  },
+  "109": {
+   "loai": "luat",
+   "text": "Tuổi tối đa hiện là đủ 57 tuổi với nam và đủ 55 tuổi với nữ, áp dụng cho xe chở người trên 29 chỗ (không kể người lái) và xe giường nằm (Điều 59). Không còn phương án nào đúng.",
+   "nguon": "luat36",
+   "ten": true
+  },
+  "114": {
+   "loai": "luat",
+   "text": "Nghị định 168/2024 phạt tiền 1 đến 2 triệu đồng, trừ 2 điểm giấy phép lái xe và buộc khắc phục. Hình thức “tước quyền sử dụng giấy phép lái xe” trong đáp án đã thay bằng trừ điểm (khoản 3 Điều 13).",
+   "nguon": "nd168"
+  },
+  "124": {
+   "loai": "sai",
+   "text": "Biển phụ có hai mũi tên và chữ 500 m (biển 1) chỉ chiều dài đoạn đường phải giữ cự ly. Biển phụ chỉ ghi 500 m (biển 2) mới là khoảng cách từ nơi đặt biển đến nơi cần giữ cự ly. Theo câu hỏi thì đáp án đúng có vẻ là phương án 2.",
+   "nguon": "bo600-353"
+  },
+  "129": {
+   "loai": "doi",
+   "text": "Biển 3 (P.126) chỉ cấm ô tô tải có khối lượng chuyên chở trên 3.500 kg vượt.",
+   "nguon": "qcvn41"
+  },
+  "153": {
+   "loai": "luat",
+   "text": "Biển 1 (P.103a) cấm xe cơ giới. Luật hiện hành xếp máy kéo vào xe máy chuyên dùng, không phải xe cơ giới (Điều 34). Theo đó chỉ biển 2 và biển 3 cấm máy kéo, không có phương án nào ghi đúng như vậy. Chỗ này là suy luận từ cách phân loại xe, nên hỏi lại giáo viên.",
+   "nguon": "qcvn41"
+  },
+  "287": {
+   "loai": "doi",
+   "text": "Điều 24 hiện hành không còn nêu mức 5 m tính từ ray. Người lái phải dừng trước vạch dừng xe, quan sát hai phía và chỉ đi qua khi không có tàu.",
+   "nguon": "luat36"
+  },
+  "312": {
+   "loai": "doi",
+   "text": "Nếu xe không vào được làn dừng khẩn cấp, phải đặt biển hoặc đèn cảnh báo phía sau xe tối thiểu 150 m và báo Cảnh sát giao thông (khoản 2 Điều 25).",
+   "nguon": "luat36"
+  },
+  "375": {
+   "loai": "sai",
+   "text": "Phía xe khách, xe tải, xe con: đèn rẽ trái xanh, đèn đi thẳng và rẽ phải đỏ. Xe tải đi thẳng và xe con rẽ phải là vượt đèn đỏ. Hai xe chấp hành đúng là xe khách và xe mô tô, tức phương án 2.",
+   "nguon": "bo600-565"
+  },
+  "387": {
+   "loai": "xem",
+   "text": "Phương án 2 chỉ ghi “Xe quân sự”, không ghi “đi làm nhiệm vụ khẩn cấp”. Xe quân sự chỉ ngang quyền với xe công an khi đang làm nhiệm vụ khẩn cấp. Nếu không, xe công an phải được đi trước. Bộ 600 câu năm 2025 có ghi đủ cụm từ này.",
+   "nguon": "bo600-501"
+  },
+  "388": {
+   "loai": "xem",
+   "text": "Phương án 2 chỉ ghi “Xe quân sự”, thiếu “đi làm nhiệm vụ khẩn cấp”. Đáp án chỉ đúng khi xe quân sự cũng đang làm nhiệm vụ khẩn cấp. Bộ 600 câu năm 2025 có ghi đủ cụm từ này.",
+   "nguon": "bo600-540"
+  },
+  "427": {
+   "loai": "xem",
+   "text": "Câu tương tự trong bộ 600 câu năm 2025 chọn “Cả hai xe”, nhưng hình ở đó khác và không có mũi tên. Theo mũi tên trong hình của file, xe mô tô đi thẳng nên đáp án “Xe ô tô con” hợp lý.",
+   "nguon": "bo600-559"
+  }
+ }
+}
