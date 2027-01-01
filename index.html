@@ -34,9 +34,16 @@
 <footer>
   <p><b>Đây không phải trang chính thức của Bộ Công an hay Cục Cảnh sát giao thông.</b> Kết quả chỉ để tự luyện.</p>
   <p>Trang không hỏi số hiệu, đơn vị hay căn cước. Bài làm chỉ lưu trong trình duyệt của bạn.</p>
+  <p>Trang đếm lượt truy cập bằng <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>: trang đã xem, loại thiết bị, quốc gia, nguồn truy cập. Không dùng cookie theo dõi, không lưu địa chỉ IP, không gửi bài làm.</p>
 </footer>
 <dialog id="dlg"><p id="dlg-text"></p><div class="row"><button id="dlg-no" class="ghost">Quay lại</button><button id="dlg-yes" class="main">Đồng ý</button></div></dialog>
 <dialog id="zoom"><img id="zoom-img" alt=""><button id="zoom-close" class="ghost">Đóng hình</button></dialog>
 <script src="app.js?v=4"></script>
+<script>
+/* Đếm lượt xem từng trang (GoatCounter). Chỉ gửi tên trang, không gửi câu trả lời hay điểm. */
+window.goatcounter = {path: () => '/' + (location.hash.slice(1) || 'trang-chu')};
+addEventListener('hashchange', () => window.goatcounter.count?.());
+</script>
+<script data-goatcounter="https://haidang.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
